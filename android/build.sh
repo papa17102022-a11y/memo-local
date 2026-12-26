@@ -76,7 +76,7 @@ if [ -z "$WEB_VERSION" ]; then
   exit 1
 fi
 VERSION_NAME="$WEB_VERSION"
-VERSION_CODE="${VERSION_CODE:-11}"
+VERSION_CODE="${VERSION_CODE:-12}"
 
 BUILD="$ROOT/build"
 rm -rf "$BUILD"

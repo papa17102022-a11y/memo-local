@@ -248,7 +248,8 @@ function isPrivacySettingsPhrase(value) {
 }
 const APP_VERSION = '1.8';
 const CHANGELOG_NOTE_ID = '__changelog__';
-const WELCOME_CONTENT_VERSION = 2;
+const CHANGELOG_CONTENT_VERSION = 2;
+const WELCOME_CONTENT_VERSION = 3;
 
 function privacyCryptoAvailable() {
   return !!(window.crypto && window.crypto.subtle && window.TextEncoder && window.TextDecoder);
@@ -522,6 +523,7 @@ const DEFAULT_SETTINGS = Object.freeze({
   autoBackup: true,
   lastAutoBackupAt: 0,
   changelogVersion: null,
+  changelogContentVersion: 0,
   welcomeContentVersion: 0,
 });
 
@@ -4978,6 +4980,7 @@ function changelogHtml() {
     '<div>备忘录更新记录</div>',
     '<div><br></div>',
     '<h2>1.8</h2>',
+    '<div>· 在主页搜索框输入「小北制作」可以打开「隐私空间设置」，设置自己的隐私关键词；设置后搜索自己的关键词即可进入隐私空间。</div>',
     '<div>· 设置里新增自动备份：每天首次打开应用时保存到下载目录，保留最近 5 份；备份包含隐私密文，关键词不会写入。</div>',
     '<div>· 编辑器菜单新增导出 PDF，可经系统打印保存为 PDF。</div>',
     '<div>· 顶部返回不再重复压入历史记录，按系统返回时会沿实际来路回退。</div>',
@@ -5023,7 +5026,8 @@ function changelogHtml() {
 }
 
 async function ensureChangelogNote() {
-  if (state.settings.changelogVersion === APP_VERSION) return;
+  if (state.settings.changelogVersion === APP_VERSION
+      && Number(state.settings.changelogContentVersion) === CHANGELOG_CONTENT_VERSION) return;
   let note = state.notes.find((item) => item.id === CHANGELOG_NOTE_ID);
   const html = changelogHtml();
   if (!note) {
@@ -5064,12 +5068,13 @@ async function ensureChangelogNote() {
     return;
   }
   await saveSetting('changelogVersion', APP_VERSION);
+  await saveSetting('changelogContentVersion', CHANGELOG_CONTENT_VERSION);
 }
 
 function welcomeNoteHtml() {
   return '<div>欢迎使用这台安卓手机上的「备忘录」。</div>'
     + '<div><br></div>'
-    + '<div>界面和操作习惯尽量向 iPhone 靠近：大标题、文件夹、搜索、置顶、清单、格式化、表格、图片、涂鸦、撤销和重做，还有深色模式。</div>'
+    + '<div>界面和操作习惯尽量向 iPhone 靠近：大标题、文件夹、搜索、置顶、清单、格式化、表格、图片、涂鸦、撤销和重做、隐私空间，还有深色模式。</div>'
     + '<div><br></div>'
     + '<div>试试这几步：</div>'
     + '<div class="check-item" data-checked="false"><span class="checkbox" contenteditable="false"></span><span class="check-text">点右下角按钮新建一条备忘录</span></div>'
@@ -5077,6 +5082,7 @@ function welcomeNoteHtml() {
     + '<div class="check-item" data-checked="false"><span class="checkbox" contenteditable="false"></span><span class="check-text">在正文里输入 #标签 可以自动归类</span></div>'
     + '<div class="check-item" data-checked="false"><span class="checkbox" contenteditable="false"></span><span class="check-text">在编辑器顶部点撤销或重做，可以回滚刚才的修改</span></div>'
     + '<div class="check-item" data-checked="false"><span class="checkbox" contenteditable="false"></span><span class="check-text">在设置里可以导出备份，换机时导入即可恢复</span></div>'
+    + '<div class="check-item" data-checked="false"><span class="checkbox" contenteditable="false"></span><span class="check-text">在主页搜索框输入「小北制作」可以打开隐私空间设置，设置自己的关键词；之后搜索自己的关键词即可进入隐私空间</span></div>'
     + '<div><br></div>'
     + '<div>本软件无广告、无内购、无任何收费。</div>'
     + '<div>备忘录只保存在这台手机上，不会上传。iCloud 同步和协作这类苹果账户能力不包含在内。</div>'
@@ -5219,5 +5225,3 @@ async function init() {
 }
 
 init();
-
-
