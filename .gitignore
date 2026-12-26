@@ -1,0 +1,31 @@
+# Local signing material
+/android/signing/*.keystore
+/android/signing/*.jks
+/android/signing/*.p12
+/android/signing/*.key
+/android/signing/signing.env
+/android/signing/*.properties
+*.keystore
+*.jks
+
+# Generated build output
+/android/build/
+/android/assets/
+/android/gen/
+*.apk
+*.aab
+*.idsig
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.sublime-*
+
+# Local tooling
+node_modules/
+npm-debug.log*
+yarn-error.log*
+*.log
